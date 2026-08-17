@@ -81,8 +81,10 @@ export default async function MissionPage({ params }: MissionPageProps) {
             </p>
           </div>
 
-          <a href={`/missions/${mission.id}/crew/new`} 
-          className="rounded-md bg-black px-4 py-2 text-sm text-white">
+          <a
+            href={`/missions/${mission.id}/crew/new`}
+            className="rounded-md bg-black px-4 py-2 text-sm text-white"
+          >
             + Add Crew Member
           </a>
         </div>
@@ -97,15 +99,28 @@ export default async function MissionPage({ params }: MissionPageProps) {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {mission.crew.map((member) => (
               <div key={member.id} className="rounded-lg border p-5">
-                <h3 className="font-semibold">{member.name}</h3>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-semibold">{member.name}</h3>
 
-                <p className="mt-1 text-sm text-gray-500">{member.position}</p>
+                    <p className="mt-1 text-sm text-gray-500">{member.position}</p>
+                  </div>
+
+                  <a
+                    href={`/missions/${mission.id}/crew/${member.id}/edit`}
+                    className="text-sm text-gray-500 hover:text-black"
+                  >
+                    Edit
+                  </a>
+                </div>
 
                 {member.spiritAnimal && (
                   <p className="mt-3 text-sm">
                     Spirit Animal: <span className="font-medium">{member.spiritAnimal}</span>
                   </p>
                 )}
+
+                {member.bio && <p className="mt-3 text-sm text-gray-500">{member.bio}</p>}
               </div>
             ))}
           </div>
