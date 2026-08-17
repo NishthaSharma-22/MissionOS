@@ -6,6 +6,19 @@ import { ThreadProvider } from "@/contexts/ThreadContext";
 import { UISettingsProvider } from "@/contexts/UISettingsContext";
 import { OAuthToast } from "@/components/OAuthToast";
 
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+});
+
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -20,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <title>LangGraph & NextJS Agent</title>
       </head>
-      <body>
+      <body className={`${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
         <QueryClientProvider client={queryClient}>
           <UISettingsProvider>
             <ThreadProvider>
