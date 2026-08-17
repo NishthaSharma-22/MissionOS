@@ -24,21 +24,29 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
+    console.log("CREATE MISSION BODY:", body);
+
     const mission = await prisma.mission.create({
       data: {
         name: body.name,
         description: body.description || null,
-        patchUrl: body.patchUrl || null,
         status: body.status || "PLANNING",
         startDate: body.startDate ? new Date(body.startDate) : null,
         endDate: body.endDate ? new Date(body.endDate) : null,
       },
     });
 
+    console.log("CREATED MISSION:", mission);
+
     return NextResponse.json(mission, { status: 201 });
   } catch (error) {
-    console.error("Failed to create mission:", error);
+    console.error("CREATE MISSION ERROR:", error);
 
-    return NextResponse.json({ error: "Failed to create mission" }, { status: 500 });
+    return NextResponse.json(
+      {
+        error: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 },
+    );
   }
 }

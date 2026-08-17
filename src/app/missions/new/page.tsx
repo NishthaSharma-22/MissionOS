@@ -11,7 +11,7 @@ export default function NewMissionsPage() {
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState("PLANNING");
   const [startDate, setStartDate] = useState("");
-  const [endDate, setEndStart] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -25,7 +25,7 @@ export default function NewMissionsPage() {
     setError("");
 
     try {
-      const response = await fetch("api/missions", {
+      const response = await fetch("/api/missions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -38,11 +38,16 @@ export default function NewMissionsPage() {
           endDate: endDate || null,
         }),
       });
-      const data = await response.json();
+      const text = await response.text();
+
+      console.log("API response:", text);
 
       if (!response.ok) {
-        throw new Error(data.error || "failed to create a mission");
+        throw new Error(text || "Failed to create mission");
       }
+
+      const data = JSON.parse(text);
+
       router.push(`/missions/${data.id}`);
     } catch (error) {
       setError(error instanceof Error ? error.message : "something went wrong");
@@ -55,9 +60,9 @@ export default function NewMissionsPage() {
       <div className="mb-8">
         <button
           onClick={() => router.push("/missions")}
-          className="mb-4 flex items-center justify-center gap-2 text-sm text-gray-500 hover:text-black cursor-pointer"
+          className="mb-4 flex cursor-pointer items-center justify-center gap-2 text-sm text-gray-500 hover:text-black"
         >
-          <MoveLeftIcon size={15}/>
+          <MoveLeftIcon size={15} />
           <p>Back to missions</p>
         </button>
         <h1 className="text-3xl">Create mission</h1>

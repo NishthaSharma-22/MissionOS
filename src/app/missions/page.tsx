@@ -49,9 +49,12 @@ export default function MissionsPage(){
                         </div>
 
                     ):(
-                        <div className="grid gap-4">
+                        <div
+                        className="grid gap-4">
                             {missions.map((mission)=>(
-                                <div key={mission.id} className="border p-5 rounded-sm">
+                                <a key={mission.id} 
+                                href={`/missions/${mission.id}`}
+                                className="border p-5 rounded-sm">
                                     <h2 className="text-xl font-semibold">{mission.name}</h2>
                                     {mission.description && (
                                         <p className="mt-2 text-gray-500">{mission.description}</p>
@@ -59,7 +62,7 @@ export default function MissionsPage(){
                                     <div className="mt-3 text-sm">
                                         Status: {mission.status}
                                     </div>
-                                </div>
+                                </a>
                             ))}
                         </div>
 
