@@ -81,9 +81,10 @@ export default async function MissionPage({ params }: MissionPageProps) {
             </p>
           </div>
 
-          <button className="rounded-md bg-black px-4 py-2 text-sm text-white">
+          <a href={`/missions/${mission.id}/crew/new`} 
+          className="rounded-md bg-black px-4 py-2 text-sm text-white">
             + Add Crew Member
-          </button>
+          </a>
         </div>
 
         {mission.crew.length === 0 ? (
