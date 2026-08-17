@@ -58,3 +58,40 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     );
   }
 }
+
+export async function DELETE(_request: Request, { params }: RouteContext) {
+  try {
+    const { missionId, crewId } = await params;
+
+    // Make sure this crew member belongs to this mission
+    const existingCrewMember = await prisma.crewMember.findFirst({
+      where: {
+        id: crewId,
+        missionId,
+      },
+    });
+
+    if (!existingCrewMember) {
+      return NextResponse.json({ error: "Crew member not found." }, { status: 404 });
+    }
+
+    await prisma.crewMember.delete({
+      where: {
+        id: crewId,
+      },
+    });
+
+    return NextResponse.json({
+      message: "Crew member deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Failed to delete crew member:", error);
+
+    return NextResponse.json(
+      {
+        error: error instanceof Error ? error.message : "Failed to delete crew member",
+      },
+      { status: 500 },
+    );
+  }
+}

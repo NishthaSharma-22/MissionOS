@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import prisma from "@/lib/database/prisma";
+import DeleteCrewButton from "@/components/DeleteCrewButton";
 
 type MissionPageProps = {
   params: Promise<{
@@ -105,13 +106,15 @@ export default async function MissionPage({ params }: MissionPageProps) {
 
                     <p className="mt-1 text-sm text-gray-500">{member.position}</p>
                   </div>
-
-                  <a
-                    href={`/missions/${mission.id}/crew/${member.id}/edit`}
-                    className="text-sm text-gray-500 hover:text-black"
-                  >
-                    Edit
-                  </a>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={`/missions/${mission.id}/crew/${member.id}/edit`}
+                      className="text-sm text-gray-500 hover:text-black"
+                    >
+                      Edit
+                    </a>
+                    <DeleteCrewButton missionId={mission.id} crewId={member.id} />
+                  </div>
                 </div>
 
                 {member.spiritAnimal && (
