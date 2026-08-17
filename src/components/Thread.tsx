@@ -71,7 +71,7 @@ export const Thread = ({ threadId, onFirstMessageSent }: ThreadProps) => {
           <div className="w-full max-w-3xl px-4">
             <div className="mb-5 text-center">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                Chat with your Agent
+                Chat with your AI Crew
               </h1>
               <p className="text-muted-foreground mt-2">
                 Start a new conversation by sending a message
